@@ -7,7 +7,7 @@ class BoardPrinter:
     def __init__(self, board: Board):
         self.board = board
 
-    def print(self, squares: dict[(int, int), str]):
+    def print(self, squares: dict[(int, int), set[str]]):
         square_size = 3
         column_separator = '║'
         row_separator = '═'
@@ -25,19 +25,19 @@ class BoardPrinter:
 
         def _square(x: int, y: int):
             square_contents = squares.get((x, y))
-            if square_contents == 'DL':
+            if square_contents == {'D', 'L'}:
                 return ['──┐', '  │', '┐ │']
-            elif square_contents == 'DR':
+            elif square_contents == {'D', 'R'}:
                 return ['┌──', '│  ', '│ ┌']
-            elif square_contents == 'UL':
+            elif square_contents == {'U', 'L'}:
                 return ['┘ │', '  │', '──┘']
-            elif square_contents == 'UR':
+            elif square_contents == {'U', 'R'}:
                 return ['│ └', '│  ', '└──']
-            elif square_contents == 'UD':
+            elif square_contents == {'U', 'D'}:
                 return ['│ │'] * square_size
-            elif square_contents == 'LR':
+            elif square_contents == {'L', 'R'}:
                 return ['───', '   ', '───']
-            elif square_contents == 'Q':
+            elif square_contents == {}:
                 return ['┌─┐', '│ │', '└─┘']
             else:
                 return [' ' * square_size] * square_size
@@ -62,9 +62,9 @@ if __name__ == '__main__':
     ]
 
     squares = {
-        (0, 3): 'UL',
-        (2, 5): 'DL',
-        (4, 4): 'DL',
+        (0, 3): {'U', 'L'},
+        (2, 5): {'D', 'L'},
+        (4, 4): {'D', 'L'},
     }
 
     for solver in solvers:

@@ -10,27 +10,27 @@ class RequiredSquareSolverTest(TestCase):
 
         self.assertEqual(
             {
-                (0, 4): 'Q',
-                (1, 4): 'Q',
-                (2, 4): 'Q',
-                (3, 4): 'Q',
-                (4, 4): 'Q',
-                (5, 4): 'Q'
+                (0, 4): {},
+                (1, 4): {},
+                (2, 4): {},
+                (3, 4): {},
+                (4, 4): {},
+                (5, 4): {}
             },
             squares
         )
 
     def test_should_not_overwrite_filled_squares(self):
-        squares = FullRowSolver(Board([5, 3, 4, 2, 5, 4], [3, 4, 3, 2, 6, 5])).solve({(1, 4): 'the-existing-value'})
+        squares = FullRowSolver(Board([5, 3, 4, 2, 5, 4], [3, 4, 3, 2, 6, 5])).solve({(1, 4): set('A')})
 
         self.assertEqual(
             {
-                (0, 4): 'Q',
-                (1, 4): 'the-existing-value',
-                (2, 4): 'Q',
-                (3, 4): 'Q',
-                (4, 4): 'Q',
-                (5, 4): 'Q'
+                (0, 4): {},
+                (1, 4): set('A'),
+                (2, 4): {},
+                (3, 4): {},
+                (4, 4): {},
+                (5, 4): {}
             },
             squares
         )

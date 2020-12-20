@@ -5,7 +5,7 @@ class FullRowSolver:
     def __init__(self, board: Board):
         self.board = board
 
-    def solve(self, squares: dict[(int, int): str]):
+    def solve(self, squares: dict[(int, int): set[str]]):
         board_width = len(self.board.row_numbers)
 
         for row_index in range(len(self.board.row_numbers)):
@@ -13,6 +13,6 @@ class FullRowSolver:
             if row_number == board_width:
                 for column_index in range(board_width):
                     if squares.get((column_index, row_index)) is None:
-                        squares[(column_index, row_index)] = 'Q'
+                        squares[(column_index, row_index)] = {}
 
         return squares
