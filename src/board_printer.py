@@ -69,8 +69,12 @@ if __name__ == '__main__':
         (4, 4): {'D', 'L'},
     }
 
-    for solver in solvers:
-        squares = solver.solve(squares)
+    while True:
+        loop_start_squares = squares
+        for solver in solvers:
+            squares = solver.solve(squares)
+        if loop_start_squares == squares:
+            break
 
     print(
         BoardPrinter(
