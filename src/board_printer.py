@@ -1,4 +1,5 @@
 from src.board import Board
+from src.solvers.adjacency_solver import AdjacencySolver
 from src.solvers.full_row_solver import FullRowSolver
 
 
@@ -24,17 +25,17 @@ class BoardPrinter:
 
         def _square(x: int, y: int):
             square_contents = squares.get((x, y))
-            if square_contents == 'BL':
+            if square_contents == 'DL':
                 return ['──┐', '  │', '┐ │']
-            elif square_contents == 'BR':
+            elif square_contents == 'DR':
                 return ['┌──', '│  ', '│ ┌']
-            elif square_contents == 'TL':
+            elif square_contents == 'UL':
                 return ['┘ │', '  │', '──┘']
-            elif square_contents == 'TR':
+            elif square_contents == 'UR':
                 return ['│ └', '│  ', '└──']
-            elif square_contents == 'U':
+            elif square_contents == 'UD':
                 return ['│ │'] * square_size
-            elif square_contents == 'A':
+            elif square_contents == 'LR':
                 return ['───', '   ', '───']
             elif square_contents == 'Q':
                 return ['┌─┐', '│ │', '└─┘']
@@ -54,16 +55,25 @@ class BoardPrinter:
 
 if __name__ == '__main__':
     board = Board([5, 3, 4, 2, 5, 4], [3, 4, 3, 2, 6, 5])
+
+    solvers = [
+        FullRowSolver(board),
+        AdjacencySolver(board)
+    ]
+
+    squares = {
+        (0, 3): 'UL',
+        (2, 5): 'DL',
+        (4, 4): 'DL',
+    }
+
+    for solver in solvers:
+        squares = solver.solve(squares)
+
     print(
         BoardPrinter(
             board
         ).print(
-            FullRowSolver(board).solve(
-                {
-                    (0, 3): 'TL',
-                    (2, 5): 'BL',
-                    (4, 4): 'BL',
-                }
-            )
+            squares
         )
     )
