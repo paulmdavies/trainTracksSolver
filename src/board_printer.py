@@ -1,5 +1,5 @@
 from src.board import Board
-from src.solvers.adjacency_solver import AdjacencySolver
+from src.solvers.adjacency_required_solver import AdjacencyRequiredSolver
 from src.solvers.full_row_solver import FullRowSolver
 
 
@@ -58,7 +58,7 @@ if __name__ == '__main__':
 
     solvers = [
         FullRowSolver(board),
-        AdjacencySolver(board)
+        AdjacencyRequiredSolver(board),
     ]
 
     squares = {

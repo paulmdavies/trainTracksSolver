@@ -1,7 +1,7 @@
 from src.board import Board
 
 
-class AdjacencySolver:
+class AdjacencyRequiredSolver:
     def __init__(self, board: Board):
         self.board = board
 
