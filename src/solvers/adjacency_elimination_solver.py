@@ -11,7 +11,7 @@ class AdjacencyEliminationSolver:
 
         new_squares = {}
         for (column, row), value in squares.items():
-            if value == {}:
+            if value == {} and value is not None:
                 accessible_directions = set()
                 definite_directions = set()
 
@@ -20,7 +20,9 @@ class AdjacencyEliminationSolver:
                     up_one_square_location = (column, up_one_row)
                     if up_one_square_location not in squares.keys() or squares[up_one_square_location] == {}:
                         accessible_directions.add('U')
-                    if 'D' in squares.get(up_one_square_location, {}):
+                    elif squares[up_one_square_location] is None:
+                        pass
+                    elif 'D' in squares.get(up_one_square_location, {}):
                         accessible_directions.add('U')
                         definite_directions.add('U')
 
@@ -29,7 +31,9 @@ class AdjacencyEliminationSolver:
                     down_one_square_location = (column, down_one_row)
                     if down_one_square_location not in squares.keys() or squares[down_one_square_location] == {}:
                         accessible_directions.add('D')
-                    if 'U' in squares.get(down_one_square_location, {}):
+                    elif squares[down_one_square_location] is None:
+                        pass
+                    elif 'U' in squares.get(down_one_square_location, {}):
                         accessible_directions.add('D')
                         definite_directions.add('D')
 
@@ -38,7 +42,9 @@ class AdjacencyEliminationSolver:
                     left_one_square_location = (left_one_column, row)
                     if left_one_square_location not in squares.keys() or squares[left_one_square_location] == {}:
                         accessible_directions.add('L')
-                    if 'R' in squares.get(left_one_square_location, {}):
+                    elif squares[left_one_square_location] is None:
+                        pass
+                    elif 'R' in squares.get(left_one_square_location, {}):
                         accessible_directions.add('L')
                         definite_directions.add('L')
 
@@ -47,7 +53,9 @@ class AdjacencyEliminationSolver:
                     right_one_square_location = (right_one_column, row)
                     if right_one_square_location not in squares.keys() or squares[right_one_square_location] == {}:
                         accessible_directions.add('R')
-                    if 'L' in squares.get(right_one_square_location, {}):
+                    elif squares[right_one_square_location] is None:
+                        pass
+                    elif 'L' in squares.get(right_one_square_location, {}):
                         accessible_directions.add('R')
                         definite_directions.add('R')
 
