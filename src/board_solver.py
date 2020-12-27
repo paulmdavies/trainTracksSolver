@@ -2,6 +2,7 @@ from src.board import Board
 from src.board_printer import BoardPrinter
 from src.solvers.adjacency_elimination_solver import AdjacencyEliminationSolver
 from src.solvers.adjacency_required_solver import AdjacencyRequiredSolver
+from src.solvers.complete_column_solver import CompleteColumnSolver
 from src.solvers.complete_row_solver import CompleteRowSolver
 from src.solvers.full_row_solver import FullRowSolver
 
@@ -13,7 +14,8 @@ class BoardSolver:
             FullRowSolver(board),
             AdjacencyRequiredSolver(board),
             AdjacencyEliminationSolver(board),
-            CompleteRowSolver(board)
+            CompleteRowSolver(board),
+            CompleteColumnSolver(board)
         ]
 
         while True:
