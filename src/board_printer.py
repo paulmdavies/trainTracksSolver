@@ -22,21 +22,24 @@ class BoardPrinter:
             return [_join_with_ends(row_line, column_separator) for row_line in row_lines]
 
         def _square(x: int, y: int):
-            square_contents = squares.get((x, y))
-            if square_contents == {'D', 'L'}:
-                return ['──┐', '  │', '┐ │']
-            elif square_contents == {'D', 'R'}:
-                return ['┌──', '│  ', '│ ┌']
-            elif square_contents == {'U', 'L'}:
-                return ['┘ │', '  │', '──┘']
-            elif square_contents == {'U', 'R'}:
-                return ['│ └', '│  ', '└──']
-            elif square_contents == {'U', 'D'}:
-                return ['│ │'] * square_size
-            elif square_contents == {'L', 'R'}:
-                return ['───', '   ', '───']
-            elif square_contents == {}:
-                return ['┌─┐', '│ │', '└─┘']
+            if (x, y) in squares:
+                square_contents = squares.get((x, y))
+                if square_contents == {'D', 'L'}:
+                    return ['──┐', '  │', '┐ │']
+                elif square_contents == {'D', 'R'}:
+                    return ['┌──', '│  ', '│ ┌']
+                elif square_contents == {'U', 'L'}:
+                    return ['┘ │', '  │', '──┘']
+                elif square_contents == {'U', 'R'}:
+                    return ['│ └', '│  ', '└──']
+                elif square_contents == {'U', 'D'}:
+                    return ['│ │'] * square_size
+                elif square_contents == {'L', 'R'}:
+                    return ['───', '   ', '───']
+                elif square_contents == {}:
+                    return ['┌─┐', '│ │', '└─┘']
+                elif square_contents == None:
+                    return ['\ /', ' X ', '/ \\']
             else:
                 return [' ' * square_size] * square_size
 
