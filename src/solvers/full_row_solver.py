@@ -15,6 +15,6 @@ class FullRowSolver:
                 for column_index in range(board_width):
                     if squares.get((column_index, row_index)) is None:
                         new_squares[(column_index, row_index)] = {}
-                return new_squares, f'-> {row_index} Q FRS'
+                return new_squares, f'→ {row_index} Q FRS'
 
         return {}, None
