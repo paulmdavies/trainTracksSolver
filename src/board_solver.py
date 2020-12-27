@@ -17,17 +17,13 @@ class BoardSolver:
         while True:
             loop_start_squares = squares
             for solver in solvers:
-                squares = solver.solve(squares)
+                (new_squares, description) = solver.solve(squares)
+                squares = squares | new_squares
                 if loop_start_squares != squares:
+                    print(description)
                     break
-            print(
-                BoardPrinter(
-                    board
-                ).print(
-                    squares
-                )
-            )
             if loop_start_squares == squares:
+                print('Finished')
                 break
 
         print(

@@ -39,6 +39,8 @@ class AdjacencyEliminationSolver:
                         accessible_directions.add('R')
 
                 if len(accessible_directions) == 2:
-                    new_squares[(column, row)] = accessible_directions
+                    location = (column, row)
+                    new_squares[location] = accessible_directions
+                    return new_squares, f'{location} {accessible_directions} AES'
 
-        return squares | new_squares
+        return {}, None
