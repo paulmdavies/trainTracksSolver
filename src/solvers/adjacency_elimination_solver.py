@@ -11,7 +11,6 @@ class AdjacencyEliminationSolver:
 
         new_squares = {}
         for (column, row), value in squares.items():
-            print(f'({column}, {row}): {value}')
             if value == {}:
                 accessible_directions = set()
 
@@ -39,7 +38,6 @@ class AdjacencyEliminationSolver:
                     if right_one_square_location not in squares.keys() or squares[right_one_square_location] == {} or 'L' in squares[right_one_square_location]:
                         accessible_directions.add('R')
 
-                print(f'({column}, {row}): {accessible_directions}')
                 if len(accessible_directions) == 2:
                     new_squares[(column, row)] = accessible_directions
 
