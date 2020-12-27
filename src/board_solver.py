@@ -33,7 +33,7 @@ class BoardSolver:
             if loop_start_squares == squares:
                 break
 
-        finished = len(squares.items()) == len(board.row_numbers) * len(board.column_numbers)
+        finished = len(squares.items()) == len(board.row_numbers) * len(board.column_numbers) and {} not in squares.values()
         if finished:
             print('Finished')
         else:
