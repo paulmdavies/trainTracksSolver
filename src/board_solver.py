@@ -27,14 +27,19 @@ class BoardSolver:
                     print(description)
                     break
             if loop_start_squares == squares:
-                print('Finished')
                 break
 
+        finished = len(squares.items()) == len(board.row_numbers) * len(board.column_numbers)
+        if finished:
+            print('Finished')
+        else:
+            print('Done as much as I can')
         print(
             BoardPrinter(
                 board
             ).print(
-                squares
+                squares,
+                not finished
             )
         )
 

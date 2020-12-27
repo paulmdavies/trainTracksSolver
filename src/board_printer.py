@@ -5,7 +5,7 @@ class BoardPrinter:
     def __init__(self, board: Board):
         self.board = board
 
-    def print(self, squares: dict[(int, int), set[str]]):
+    def print(self, squares: dict[(int, int), set[str]], include_non_rails: bool):
         square_size = 3
         column_separator = '║'
         row_separator = '═'
@@ -36,10 +36,12 @@ class BoardPrinter:
                     return ['│ │'] * square_size
                 elif square_contents == {'L', 'R'}:
                     return ['───', '   ', '───']
-                elif square_contents == {}:
+                elif square_contents == {} and include_non_rails:
                     return ['┌─┐', '│ │', '└─┘']
-                elif square_contents == None:
+                elif square_contents == None and include_non_rails:
                     return ['\ /', ' X ', '/ \\']
+                else:
+                    return [' ' * square_size] * square_size
             else:
                 return [' ' * square_size] * square_size
 
