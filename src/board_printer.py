@@ -1,7 +1,4 @@
 from src.board import Board
-from src.solvers.adjacency_elimination_solver import AdjacencyEliminationSolver
-from src.solvers.adjacency_required_solver import AdjacencyRequiredSolver
-from src.solvers.full_row_solver import FullRowSolver
 
 
 class BoardPrinter:
@@ -52,34 +49,3 @@ class BoardPrinter:
             board_str_lines.extend(_row(row_index))
         board_str_lines.append(_row_border())
         return '\n'.join(board_str_lines)
-
-
-if __name__ == '__main__':
-    board = Board([5, 3, 4, 2, 5, 4], [3, 4, 3, 2, 6, 5])
-
-    solvers = [
-        FullRowSolver(board),
-        AdjacencyRequiredSolver(board),
-        AdjacencyEliminationSolver(board)
-    ]
-
-    squares = {
-        (0, 3): {'U', 'L'},
-        (2, 5): {'D', 'L'},
-        (4, 4): {'D', 'L'},
-    }
-
-    while True:
-        loop_start_squares = squares
-        for solver in solvers:
-            squares = solver.solve(squares)
-        if loop_start_squares == squares:
-            break
-
-    print(
-        BoardPrinter(
-            board
-        ).print(
-            squares
-        )
-    )

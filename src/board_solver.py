@@ -1,0 +1,49 @@
+from src.board import Board
+from src.board_printer import BoardPrinter
+from src.solvers.adjacency_elimination_solver import AdjacencyEliminationSolver
+from src.solvers.adjacency_required_solver import AdjacencyRequiredSolver
+from src.solvers.full_row_solver import FullRowSolver
+
+
+class BoardSolver:
+    @staticmethod
+    def solve(board: Board, squares: dict[(int, int), str]):
+        solvers = [
+            FullRowSolver(board),
+            AdjacencyRequiredSolver(board),
+            AdjacencyEliminationSolver(board)
+        ]
+
+        while True:
+            loop_start_squares = squares
+            for solver in solvers:
+                squares = solver.solve(squares)
+                if loop_start_squares != squares:
+                    break
+            print(
+                BoardPrinter(
+                    board
+                ).print(
+                    squares
+                )
+            )
+            if loop_start_squares == squares:
+                break
+
+        print(
+            BoardPrinter(
+                board
+            ).print(
+                squares
+            )
+        )
+
+
+if __name__ == '__main__':
+    board = Board([5, 3, 4, 2, 5, 4], [3, 4, 3, 2, 6, 5])
+    squares = {
+        (0, 3): {'U', 'L'},
+        (2, 5): {'D', 'L'},
+        (4, 4): {'D', 'L'},
+    }
+    BoardSolver.solve(board, squares)
