@@ -39,7 +39,8 @@ class BoardSolver:
             if loop_start_squares == squares:
                 break
 
-        finished = len(squares.items()) == len(board.row_numbers) * len(board.column_numbers) and {} not in squares.values()
+        finished = len(squares.items()) == board.row_count * board.column_count and \
+                   {} not in squares.values()
         if finished:
             print('Finished')
         else:
@@ -55,10 +56,5 @@ class BoardSolver:
 
 
 if __name__ == '__main__':
-    board = Board([5, 3, 4, 2, 5, 4], [3, 4, 3, 2, 6, 5])
-    squares = {
-        (0, 3): {'U', 'L'},
-        (2, 5): {'D', 'L'},
-        (4, 4): {'D', 'L'},
-    }
+    name, board, squares = Board.load_compact('2,534254,345265,03LU25LD44LD')
     BoardSolver.solve(board, squares)
