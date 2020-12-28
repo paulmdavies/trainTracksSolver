@@ -8,6 +8,7 @@ from src.solvers.complete_row_requirement_solver import CompleteRowRequirementSo
 from src.solvers.complete_row_solver import CompleteRowSolver
 from src.solvers.dead_end_elimination_solver import DeadEndEliminationSolver
 from src.solvers.full_row_solver import FullRowSolver
+from src.solvers.one_requirement_remaining_column_solver import OneRequirementRemainingColumnSolver
 
 
 class BoardSolver:
@@ -21,7 +22,8 @@ class BoardSolver:
             CompleteColumnSolver(board),
             DeadEndEliminationSolver(board),
             CompleteColumnRequirementSolver(board),
-            CompleteRowRequirementSolver(board)
+            CompleteRowRequirementSolver(board),
+            OneRequirementRemainingColumnSolver(board)
         ]
 
         while True:
