@@ -23,6 +23,6 @@ class CompleteRowRequirementSolver:
                     if (column_index, row_index) not in squares:
                         new_squares[(column_index, row_index)] = {}
                 if new_squares != {}:
-                    return new_squares, f'↓ {row_index} Q CRRS'
+                    return new_squares, f'→ {row_index} Q CRRS'
 
         return {}, None
