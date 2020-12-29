@@ -11,7 +11,7 @@ from src.solvers.ends_one_side_column_solver import EndsOneSideColumnSolver
 from src.solvers.full_row_solver import FullRowSolver
 from src.solvers.one_requirement_remaining_column_solver import OneRequirementRemainingColumnSolver
 from src.solvers.one_requirement_remaining_row_solver import OneRequirementRemainingRowSolver
-from src.solvers.small_circle_column_elimination_solver import SmallCircleColumnEliminationSolver
+from src.solvers.about_turn_elimination_solver import AboutTurnEliminationSolver
 
 
 class BoardSolver:
@@ -29,7 +29,7 @@ class BoardSolver:
             OneRequirementRemainingColumnSolver(board),
             OneRequirementRemainingRowSolver(board),
             EndsOneSideColumnSolver(board),
-            SmallCircleColumnEliminationSolver(board)
+            AboutTurnEliminationSolver(board)
         ]
 
         while True:
