@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Train Tracks Solver</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='start.css') }}">
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script type="text/javascript" src="{{ url_for('static', filename='start.js') }}"></script>
+</head>
+<body>
+<div><h1>Train Tracks Solver</h1></div>
+<div>
+<label for="gridSize">Choose a grid size:</label>
+<select id="gridSize" name="gridSize">
+    <option value="6">6</option>
+    <option value="8">8</option>
+    <option value="10">10</option>
+</select>
+</div>
+<div>
+    <table id="grid">
+
+    </table>
+</div>
+</body>
+</html>
